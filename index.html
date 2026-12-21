@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOOTBALL AI PRO</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="brand">⚽ FOOTBALL <span>AI PRO</span></div><p>Analyse intelligente et probabilités de matchs</p></header>
+<main>
+<section class="panel">
+<h1>Analyser un match</h1>
+<p class="muted">Choisis un championnat et une saison pour charger les matchs disponibles.</p>
+<div class="controls">
+<label>Saison <input id="season" type="number" min="2020" max="2035"></label>
+<label>Championnat <select id="league"><option value="">Chargement…</option></select></label>
+<button id="load">Charger les matchs</button>
+</div>
+<div id="status" class="status">Vérification de la connexion…</div>
+<label class="match-label">Match disponible
+<select id="fixture"><option value="">Sélectionne d'abord un championnat</option></select></label>
+<button id="analyze" class="primary" disabled>Lancer les 12 analyses</button>
+</section>
+<section id="results" class="panel hidden">
+<h2 id="match-title">Résultat de l'analyse</h2>
+<div class="probabilities">
+<div><strong id="ph">—</strong><span>Victoire domicile</span></div>
+<div><strong id="pd">—</strong><span>Match nul</span></div>
+<div><strong id="pa">—</strong><span>Victoire extérieur</span></div>
+</div>
+<p class="score">Score exact le plus probable : <b id="score">—</b></p>
+<h3>Les 12 axes d'analyse</h3><ol id="axes"></ol>
+<p class="disclaimer" id="disclaimer"></p>
+</section>
+</main>
+<footer>FOOTBALL AI PRO · Les probabilités sont indicatives et ne garantissent jamais un résultat.</footer>
+<script src="/app.js"></script>
+</body></html>
