@@ -6,8 +6,8 @@ const API_KEY = process.env.APIFOOTBALL_KEY;
 const API_BASE = "https://v3.football.api-sports.io";
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "public")));
 
+app.use(express.static(__dirname));
 async function football(pathname) {
   if (!API_KEY) throw new Error("Clé API absente. Configure APIFOOTBALL_KEY dans les variables d'environnement de Render.");
   const response = await fetch(`${API_BASE}${pathname}`, {
@@ -117,5 +117,5 @@ app.get("/api/analyze/:fixtureId", async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
-app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
+app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "index.html")));
 app.listen(PORT, () => console.log(`FOOTBALL AI PRO écoute sur le port ${PORT}`));
