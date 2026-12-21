@@ -24,7 +24,7 @@ app.get("/api/status", (_req, res) => res.json({ configured: Boolean(API_KEY) })
 
 app.get("/api/leagues", async (req, res) => {
   try {
-    const season = Number(req.query.season) || new Date().getFullYear();
+    const saison = Number(req.query.saison || req.query.season) || new Date().getFullYear();
     const data = await football(`/leagues?season=${season}`);
     res.json(data.slice(0, 100).map(x => ({
       id: x.league.id, name: x.league.name, country: x.country.name,
